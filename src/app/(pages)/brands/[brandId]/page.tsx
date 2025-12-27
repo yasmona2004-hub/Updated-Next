@@ -20,7 +20,7 @@ export default async function BrandId({params}:{params:Params}) {
   const {brandId}= await params
   const res=await fetch(`${process.env.NEXT_PUBLIC_API_URL}/brands/`+brandId)
   const {data:brand}:{data:BrandI}= await res.json()
-  const productRes= await fetch(`${process.env.NEXT_PUBLIC_API_URL}1/products?brand=${brandId}`)
+  const productRes= await fetch(`${process.env.NEXT_PUBLIC_API_URL}/products?brand=${brandId}`)
   const{data:products}:{data:ProductI[]}=await productRes.json()
   console.log(products);
  
